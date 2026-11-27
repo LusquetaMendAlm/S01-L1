@@ -120,19 +120,25 @@ invocacao(orochimaru, cobra).
 invocacao(sasuke, falcao).
 invocacao(kakashi, cao_ninja).
 
-% Exercício 1:
+% Regra 1:
 aprendiz_de_elite(Ninja) :-
     (mestre(kakashi, Ninja) ; mestre(sasuke, Ninja)),
     (natureza(Ninja, raio) ; natureza(Ninja, fogo)).
 
-% Exercício 2:
+% Query 1:
+% ?- aprendiz_de_elite(Ninja).
+
+% Regra 2:
 ninja_versatil(Ninja) :-
     natureza(Ninja, Elemento1),
     natureza(Ninja, Elemento2),
     Elemento1 \= Elemento2,
     vila(Ninja, konoha).
 
-% Exercício 3:
+% Query 2:
+% ?- ninja_versatil(Ninja).
+
+% Regra 3:
 rivais(A, B) :-
     mestre(Mestre, A),
     mestre(Mestre, B),
@@ -141,10 +147,16 @@ rivais(A, B) :-
     cla(B, ClaB),
     ClaA \= ClaB.
 
-% Exercício 4:
+% Query 3:
+% ?- rivais(naruto, Rival).
+
+% Regra 4:
 linhagem(Mestre, Discipulo) :-
     mestre(Mestre, Discipulo).
 
 linhagem(Mestre, Discipulo) :-
     mestre(Mestre, Intermediario),
     linhagem(Intermediario, Discipulo).
+
+% Query 4:
+% ?- linhagem(jiraiya, Discipulo).
